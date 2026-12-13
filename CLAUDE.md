@@ -51,7 +51,7 @@ swift test --filter StreamTests/testAppendEvent
 
 ## Development Requirements
 
-- **Swift:** 6.0 or later
+- **Swift:** 6.2 or later
 - **Platforms:** macOS 15+, iOS 18+, tvOS 18+, watchOS 11+, visionOS 2+
 - **Kurrent Server:** 24.2+ (or EventStoreDB 23.10+)
 - **Testing:** Requires a running Kurrent/EventStoreDB instance on localhost:2113 (insecure mode)
@@ -308,7 +308,7 @@ The `Sources/_GRPCProtobufGenerated/` directory contains auto-generated code fro
 ## CI/CD
 
 GitHub Actions workflow (`.github/workflows/swift-build-testing.yml`):
-- Tests against Swift 6.0–6.4 and KurrentDB 24.10, 25.1, 26.0, 26.1 (3-node TLS cluster) and 26.2 (single TLS node, since 26.2 needs a license for a multi-node cluster)
+- Tests against Swift 6.2–6.4 and KurrentDB 24.10, 25.1, 26.0, 26.1 (3-node TLS cluster) and 26.2 (single TLS node, since 26.2 needs a license for a multi-node cluster)
 - Compiles the documentation examples (`generate-doc-snippets` + `DocSnippetsTests`)
 - Separate jobs: `KurrentDBPool` live suite, X.509 user certificates (against an unlicensed 26.2 node), offline builds on Amazon Linux / Debian
 - Enables code coverage reporting to Codecov
