@@ -8,11 +8,11 @@ import Synchronization
 
 /// Records that an RPC handler observed task cancellation.
 ///
-/// grpc-swift enforces a call deadline by cancelling the handler. Newer releases then throw
-/// `RPCError(.deadlineExceeded)` from the call; older ones (resolved under Swift 6.0) rethrow the
-/// handler's own `CancellationError`, or return normally when the handler's loop just ended on
-/// cancellation. The owner of the call cannot tell these apart from the call's result alone, so the
-/// handler marks what it saw and the owner maps it with `deadlineOrOriginal(_:)`.
+/// grpc-swift enforces a call deadline by cancelling the handler. From 2.4.1 it then throws
+/// `RPCError(.deadlineExceeded)` from the call; earlier releases, which the package's floor still
+/// admits, rethrow the handler's own `CancellationError`, or return normally when the handler's
+/// loop just ended on cancellation. The owner of the call cannot tell these apart from the call's
+/// result alone, so the handler marks what it saw and the owner maps it with `deadlineOrOriginal(_:)`.
 package final class HandlerCancellation: Sendable {
     private let observed = Mutex(false)
 

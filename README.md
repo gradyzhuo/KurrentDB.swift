@@ -463,7 +463,7 @@ Stream error paths are explicitly covered:
 
 ## Requirements
 
-- Swift 6.0+
+- Swift 6.2+
 - macOS 15+ / iOS 18+ / tvOS 18+ / watchOS 11+ / visionOS 2+ / Linux
 
 ### KurrentDB Server Compatibility

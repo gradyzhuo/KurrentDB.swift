@@ -33,10 +33,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Pinned: ubuntu-latest moved to 26.04 on 2026-10-26, and swift.org builds the 6.0–6.3
+        # Pinned: ubuntu-latest moved to 26.04 on 2026-10-26, and swift.org builds the 6.2 and 6.3
         # toolchains for 24.04 only (they need libxml2.so.2, which 26.04 no longer ships).
         os: [ubuntu-24.04]
-        swift: ["6.0", "6.1", "6.2", "6.3", "6.4"]
+        swift: ["6.2", "6.3", "6.4"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -70,7 +70,7 @@ jobs:
       # Swift Build (the default from 6.4) keeps the compiler's intermediate files (objects,
       # modules, build descriptions) under out/Intermediates.noindex; running the built tests and
       # llvm-cov need only out/Products, so they stay behind. The native build system has no such
-      # directory. `repositories` stays in: without SwiftPM's git mirrors, swift test on 6.0–6.3
+      # directory. `repositories` stays in: without SwiftPM's git mirrors, swift test on 6.2 and 6.3
       # fetches every dependency again. zstd -10 instead of tar's default level 3: packing once
       # costs a few seconds, and every test job downloads the smaller file.
       - name: Pack the build directory
@@ -94,7 +94,7 @@ jobs:
       matrix:
         # The same runner image and toolchains as the build job, whose output these jobs run.
         os: [ubuntu-24.04]
-        swift: ["6.0", "6.1", "6.2", "6.3", "6.4"]
+        swift: ["6.2", "6.3", "6.4"]
         kurrentdb:
           # Images come from Kurrent's official Docker Hub namespace, whose minor tags track the latest patch release
           # (docker.kurrent.io lagged behind, e.g. 26.1 -> 26.1.1 while 26.1.3 was out, and had no x64 26.2). The 24.10

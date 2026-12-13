@@ -12,7 +12,7 @@ extension Streams.Subscription {
     /// What the server sends on a subscription: an event, or a notification about the
     /// subscription itself.
     ///
-    /// New cases are major-release changes while toolchains without `@nonexhaustive` (Swift 6.0 to 6.2.2)
+    /// New cases are major-release changes while toolchains without `@nonexhaustive` (Swift 6.2 to 6.2.2)
     /// are supported; on Swift 6.2.3 and later it makes an exhaustive switch in another package require
     /// `@unknown default`, which is the recommended form everywhere.
     #if hasAttribute(nonexhaustive)

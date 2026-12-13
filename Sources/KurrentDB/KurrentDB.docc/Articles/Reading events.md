@@ -333,7 +333,7 @@ func handle<T>(_ message: Streams<T>.Subscription.Message) where T: SpecifiedStr
 }
 ```
 
-End every switch over `Message` with `@unknown default`. On Swift 6.2.3 and later `Message` is `@nonexhaustive`, so a switch without it does not compile in your package. Swift 6.0 to 6.2.2 accept the switch without it; while the client supports them, a new case comes only in a major release.
+End every switch over `Message` with `@unknown default`. On Swift 6.2.3 and later `Message` is `@nonexhaustive`, so a switch without it does not compile in your package. Swift 6.2 to 6.2.2 accept the switch without it; while the client supports them, a new case comes only in a major release.
 
 A `$all` subscription with a filter also reports checkpoints: the position up to which the server has scanned without a match. Store a checkpoint like the position of an event, so that after a restart a long stretch without matching events is not scanned again. The first one reported is the start position itself; how often the next ones arrive follows the filter's ``StreamFilter/max(_:)`` window and ``StreamFilter/checkpointIntervalMultiplier(_:)``:
 

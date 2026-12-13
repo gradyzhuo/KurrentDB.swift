@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import Foundation
@@ -28,7 +28,7 @@ let package = Package(
     // features required by this package (structured concurrency, typed throws, ~Copyable).
     // macOS 15, iOS 18, tvOS 18, watchOS 11, visionOS 2.
     //
-    // Linux is supported on Swift 6.0+ without any OS-version restriction.
+    // Linux is supported on Swift 6.2+ without any OS-version restriction.
     // Swift Package Manager does not accept a `.linux` entry here; Linux support
     // is implicit when no Apple-only frameworks are used. All imports in this
     // package (Foundation, GRPCNIOTransportHTTP2Posix, Synchronization, NIO)
@@ -62,10 +62,11 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-log.git", from: "1.0.0"),
         .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.37.0"),
         // KurrentDBClient(settings:eventLoopGroup:) takes NIO's EventLoopGroup, so NIO is part of the
-        // public API, and the sources import NIOSSL. The floors are the ones
-        // grpc-swift-nio-transport 2.0.0 asks for.
-        .package(url: "https://github.com/apple/swift-nio.git", from: "2.78.0"),
-        .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.31.0"),
+        // public API, and the sources import NIOSSL. swift-nio-ssl 2.38.0 is the first release with
+        // the SSL_CTX leak fixes (#621, #623) and needs Swift 6.2; swift-nio 2.98.0 is the floor it
+        // asks for.
+        .package(url: "https://github.com/apple/swift-nio.git", from: "2.98.0"),
+        .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.38.0"),
     ] + (benchmarksEnabled
         ? [Package.Dependency.package(url: "https://github.com/ordo-one/benchmark.git", from: "1.36.2")]
         : []),
